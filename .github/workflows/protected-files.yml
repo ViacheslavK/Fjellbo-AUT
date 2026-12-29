@@ -1,0 +1,59 @@
+name: Protected Files
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  protected-files:
+    name: protected-files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check modified protected files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'owner-approved') }}
+        run: |
+          set -euo pipefail
+          # Only enforce on existing files (Modified/Deleted/Renamed). Adding brand new test files is allowed.
+          CHANGED=$(git diff --name-status "$BASE_SHA" "$HEAD_SHA")
+          echo "Changed files:"
+          echo "$CHANGED"
+
+          VIOLATIONS=""
+          while IFS=$'\t' read -r status file1 file2; do
+            target="${file2:-$file1}"
+            is_protected=false
+
+            case "$target" in
+              docs/BUILD_PLAN.md|docs/REQUIREMENTS.md|justfile|backend/pyproject.toml|frontend/eslint.config.js|frontend/tsconfig.json)
+                is_protected=true
+                ;;
+              .github/workflows/*)
+                is_protected=true
+                ;;
+              backend/tests/*|frontend/src/*.test.*|frontend/src/**/*.test.*)
+                # Existing test files are protected; newly added test files (status A) are allowed.
+                if [ "$status" != "A" ]; then
+                  is_protected=true
+                fi
+                ;;
+            esac
+
+            if [ "$is_protected" = true ]; then
+              VIOLATIONS="${VIOLATIONS}\n  - [${status}] ${target}"
+            fi
+          done <<< "$CHANGED"
+
+          if [ -n "$VIOLATIONS" ] && [ "$HAS_LABEL" != "true" ]; then
+            echo "::error::Protected files modified without the 'owner-approved' label:"
+            echo -e "$VIOLATIONS"
+            exit 1
+          fi
+
+          echo "Protected files check passed."
