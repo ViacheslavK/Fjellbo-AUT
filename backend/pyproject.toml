@@ -57,3 +57,21 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 python_files = ["test_*.py"]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+
+[tool.mutmut]
+source_paths = [
+    "apps/bookings/services/pricing.py",
+    "apps/bookings/services/refunds.py",
+]
+also_copy = [
+    "apps/__init__.py",
+    "apps/bookings/__init__.py",
+    "apps/bookings/services/__init__.py",
+    "apps/bookings/services/errors.py",
+    "tests/",
+]
+pytest_add_cli_args = ["-p", "no:django"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_pricing.py",
+    "tests/test_refunds.py",
+]

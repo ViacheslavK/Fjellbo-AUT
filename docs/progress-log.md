@@ -11,3 +11,12 @@ Append a short entry after every session. Assume the next agent has no memory of
 - Created `AGENTS.md`, `CLAUDE.md`, `CODEOWNERS`, `justfile`, `scripts/dev.py`, `scripts/secret_scan.py`, `deploy/compose.yaml`, `deploy/pythonanywhere.md`, `.github/workflows/ci.yml`, `.github/workflows/protected-files.yml`, and `docs/*`.
 - Verified `just check` (Ruff, mypy strict, 14 pytest tests, OpenAPI drift check, ESLint, `tsc --noEmit`, 2 Vitest tests, secret scan) and `just build-frontend` all green on **both SQLite and local PostgreSQL 18** (`GET /api/health` returned `db_engine: "postgresql"`).
 - Committed Phase 0 foundation on branch `chore/0-foundation` and stopped at the Phase 0 gate awaiting owner approval (and GitHub remote creation to verify CI matrix + `protected-files` workflow).
+
+## 2026-12-29 — Phase 1 (Domain core)
+
+- Merged Phase 0 PR #1 into `main`; created branch `feat/1-domain-core`.
+- Added domain models and initial migrations for `accounts` (`UserProfile`, `AccountToken`), `cabins` (`Cabin`, `CabinBlockedNight`), and `bookings` (`Booking`, `BookedNight` with DB unique `(cabin, date)` constraint).
+- Implemented pure integer-cent pricing (`apps/bookings/services/pricing.py`) and refund (`apps/bookings/services/refunds.py`) services with zero DB/clock dependencies.
+- Implemented booking state machine, lazy expiry, `manage.py tick`, hold creation, and locked-price option updates (`apps/bookings/services/state_machine.py`, `holds.py`).
+- Added unit, boundary, state-machine, and multi-threaded concurrent PostgreSQL hold tests (`test_pricing.py`, `test_refunds.py`, `test_state_machine.py`, `test_holds.py`); achieved 100% statement and 100% branch coverage on pricing and refunds.
+- Added `domain-quality` CI job (`mutmut==3.10.0` + 95% branch coverage + 80% mutation score gate).
