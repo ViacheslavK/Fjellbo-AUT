@@ -85,6 +85,9 @@ _database_url = os.environ.get("DATABASE_URL", _default_sqlite_url)
 _db_config: dict[str, Any] = dict(dj_database_url.parse(_database_url))
 
 if _db_config.get("ENGINE") == "django.db.backends.sqlite3":
+    _db_name = _db_config.get("NAME")
+    if isinstance(_db_name, str) and _db_name != ":memory:" and not Path(_db_name).is_absolute():
+        _db_config["NAME"] = str((REPO_ROOT / _db_name).resolve())
     _options: dict[str, Any] = dict(_db_config.get("OPTIONS", {}))
     _options.setdefault("timeout", 20)
     _options.setdefault("transaction_mode", "IMMEDIATE")
