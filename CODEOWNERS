@@ -1,0 +1,10 @@
+# Protected files require owner approval (see AGENTS.md and .github/workflows/protected-files.yml)
+/docs/BUILD_PLAN.md @ViacheslavK
+/docs/REQUIREMENTS.md @ViacheslavK
+/.github/workflows/ @ViacheslavK
+/justfile @ViacheslavK
+/backend/pyproject.toml @ViacheslavK
+/frontend/eslint.config.js @ViacheslavK
+/frontend/tsconfig.json @ViacheslavK
+/backend/tests/ @ViacheslavK
+/frontend/src/**/*.test.* @ViacheslavK
