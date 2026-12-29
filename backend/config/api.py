@@ -1,4 +1,4 @@
-"""Main Django Ninja API entrypoint, unified error shape, and /api/health."""
+"""Main Django Ninja API entrypoint, unified error shape, and router wiring."""
 
 from typing import Any
 
@@ -8,6 +8,12 @@ from django.http import HttpRequest, HttpResponse
 from ninja import NinjaAPI, Schema
 from ninja.errors import AuthenticationError, HttpError, ValidationError
 
+from apps.accounts.api import router as accounts_router
+from apps.bookings.api import router as bookings_router
+from apps.bookings.services.errors import DomainError
+from apps.cabins.api import router as cabins_router
+from apps.payments.api import router as payments_router
+from apps.testkit.api import router as testkit_router
 from config.logging import request_id_var
 
 
@@ -45,6 +51,15 @@ def _error_payload(
     if fields:
         payload["fields"] = fields
     return payload
+
+
+@api.exception_handler(DomainError)
+def handle_domain_error(request: HttpRequest, exc: DomainError) -> HttpResponse:
+    return api.create_response(
+        request,
+        _error_payload(code=exc.code, message=str(exc)),
+        status=exc.http_status,
+    )
 
 
 @api.exception_handler(HttpError)
@@ -103,3 +118,10 @@ def health(request: HttpRequest) -> HealthResponse:
         version=settings.APP_VERSION,
         db_engine=connection.vendor,
     )
+
+
+api.add_router("/auth", accounts_router)
+api.add_router("/cabins", cabins_router)
+api.add_router("/bookings", bookings_router)
+api.add_router("/payments", payments_router)
+api.add_router("/testkit", testkit_router)

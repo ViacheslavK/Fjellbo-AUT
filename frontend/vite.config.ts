@@ -18,6 +18,10 @@ export default defineConfig(({ mode }) => {
           target: `http://127.0.0.1:${backendPort}`,
           changeOrigin: false,
         },
+        "/payments": {
+          target: `http://127.0.0.1:${backendPort}`,
+          changeOrigin: false,
+        },
       },
     },
     test: {

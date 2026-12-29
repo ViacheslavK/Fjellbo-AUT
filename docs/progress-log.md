@@ -20,3 +20,13 @@ Append a short entry after every session. Assume the next agent has no memory of
 - Implemented booking state machine, lazy expiry, `manage.py tick`, hold creation, and locked-price option updates (`apps/bookings/services/state_machine.py`, `holds.py`).
 - Added unit, boundary, state-machine, and multi-threaded concurrent PostgreSQL hold tests (`test_pricing.py`, `test_refunds.py`, `test_state_machine.py`, `test_holds.py`); achieved 100% statement and 100% branch coverage on pricing and refunds.
 - Added `domain-quality` CI job (`mutmut==3.10.0` + 95% branch coverage + 80% mutation score gate).
+
+## 2026-12-29 — Phase 2 (Guest journey)
+
+- Merged Phase 1 PR #2 into `main`; created branch `feat/2-guest-journey`.
+- Implemented F8 Accounts & Dev Mailbox (`apps/accounts/services/auth.py`, `api.py`, `CapturedEmail`) with email normalization, password policy, exact 18+ Oslo age check, 24h verification, 5-failure 15m lockout, 30m password reset ending other sessions, favourites, and Q-007 demo-mode 403.
+- Implemented Search, availability, ratings, suggestions, and cabin detail APIs (`apps/cabins/services/search.py`, `api.py`).
+- Implemented F1 Booking, isolated fake payment card iframe (`/payments/card-frame` + `postMessage`), all 5 test cards, 3-D Secure (`123456`, 3 attempts), `Idempotency-Key` replay/422 mismatch, slow-payment hold-expiry guard, F5 Cancel with `CANCEL` confirmation and tier-change 409, and printable receipt (`apps/payments/`, `apps/bookings/api.py`).
+- Implemented deterministic seed dataset (60 cabins, 25 users, 200 bookings, multilingual reviews with RTL/emoji/long words, 6 bundled SVG cabin illustrations) and gated testkit endpoints (`/api/testkit/reset`, all 8 isolated scenarios, `/api/testkit/mailbox`).
+- Built responsive (360px–1920px), keyboard-operable frontend SPA for Search, Cabin Detail, Checkout (server-synced 15:00 countdown + iframe + native `<dialog>` 3DS), My Bookings + Booking Detail (native `<dialog>` F5 Cancel), Login/Register/Verify/Reset, and Dev Mailbox.
+- Added backend API tests (`test_accounts_api.py`, `test_search_api.py`, `test_booking_payment_cancel_api.py`, `test_testkit_api.py`) and frontend Vitest tests (`SearchPage.test.tsx`, `HoldCountdown.test.tsx`); regenerated `docs/openapi.json`.
