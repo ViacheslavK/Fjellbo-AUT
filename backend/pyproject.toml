@@ -64,10 +64,13 @@ source_paths = [
     "apps/bookings/services/refunds.py",
 ]
 also_copy = [
-    "apps/",
-    "config/",
+    "apps/__init__.py",
+    "apps/bookings/__init__.py",
+    "apps/bookings/services/__init__.py",
+    "apps/bookings/services/errors.py",
     "tests/",
 ]
+pytest_add_cli_args = ["-p", "no:django"]
 pytest_add_cli_args_test_selection = [
     "tests/test_pricing.py",
     "tests/test_refunds.py",
