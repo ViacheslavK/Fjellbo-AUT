@@ -114,3 +114,73 @@ class CabinBlockedNight(models.Model):
 
     def __str__(self) -> str:
         return f"CabinBlockedNight(cabin={self.cabin_id}, date={self.date})"
+
+
+class CabinPhoto(models.Model):
+    """Ordered cabin photo (first photo is the cover, BR-HST-03)."""
+
+    cabin = models.ForeignKey(
+        Cabin,
+        on_delete=models.CASCADE,
+        related_name="photos",
+    )
+    image_url = models.CharField(max_length=500)
+    alt_text = models.CharField(max_length=200, blank=True)
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self) -> str:
+        return f"CabinPhoto(cabin={self.cabin_id}, pos={self.position})"
+
+
+class Favourite(models.Model):
+    """Saved cabin favourite (BR-ACC-04: unverified users may save favourites)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="favourites",
+    )
+    cabin = models.ForeignKey(
+        Cabin,
+        on_delete=models.CASCADE,
+        related_name="favourited_by",
+    )
+    created_at = models.DateTimeField(default=clock.now)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "cabin"], name="uniq_user_cabin_favourite"),
+        ]
+
+    def __str__(self) -> str:
+        return f"Favourite(user={self.user_id}, cabin={self.cabin_id})"
+
+
+class CabinReview(models.Model):
+    """Published guest review for a cabin (BR-REV-01, BR-REV-02, BR-SRC-02)."""
+
+    cabin = models.ForeignKey(
+        Cabin,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="cabin_reviews",
+    )
+    rating = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+    )
+    body = models.TextField()
+    is_published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(default=clock.now)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self) -> str:
+        return f"CabinReview(cabin={self.cabin_id}, rating={self.rating})"

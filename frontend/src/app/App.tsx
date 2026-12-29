@@ -1,6 +1,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { HomePage } from "../features/home/HomePage";
+import { Layout } from "../components/Layout";
+import {
+  DevMailboxPage,
+  LoginPage,
+  RegisterPage,
+  ResetPasswordPage,
+  VerifyEmailPage,
+} from "../features/auth/AuthPages";
+import { BookingDetailPage, BookingsListPage } from "../features/bookings/BookingsPage";
+import { CheckoutPage } from "../features/bookings/CheckoutPage";
+import { CabinDetailPage } from "../features/cabins/CabinDetailPage";
+import { SearchPage } from "../features/search/SearchPage";
 
 export function createQueryClient() {
   return new QueryClient({
@@ -18,23 +29,21 @@ export function App() {
   return (
     <QueryClientProvider client={defaultQueryClient}>
       <BrowserRouter>
-        <div className="min-h-screen bg-stone-50 text-stone-900">
-          <header className="border-b border-stone-200 bg-white">
-            <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-              <a href="/" className="text-xl font-bold tracking-tight text-stone-900">
-                Fjellbo
-              </a>
-              <span className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Scandinavian Cabins
-              </span>
-            </div>
-          </header>
-          <main className="mx-auto max-w-5xl px-4 py-8">
-            <Routes>
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-        </div>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<SearchPage />} />
+            <Route path="/cabins/:cabinId" element={<CabinDetailPage />} />
+            <Route path="/bookings" element={<BookingsListPage />} />
+            <Route path="/bookings/:bookingId" element={<BookingDetailPage />} />
+            <Route path="/bookings/:bookingId/checkout" element={<CheckoutPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/verify-email" element={<VerifyEmailPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route path="/dev/mailbox" element={<DevMailboxPage />} />
+            <Route path="*" element={<SearchPage />} />
+          </Routes>
+        </Layout>
       </BrowserRouter>
     </QueryClientProvider>
   );

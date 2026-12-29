@@ -1,6 +1,770 @@
 {
   "components": {
     "schemas": {
+      "BookingOut": {
+        "properties": {
+          "adults": {
+            "title": "Adults",
+            "type": "integer"
+          },
+          "cabin_id": {
+            "title": "Cabin Id",
+            "type": "integer"
+          },
+          "cabin_instant_book": {
+            "title": "Cabin Instant Book",
+            "type": "boolean"
+          },
+          "cabin_region": {
+            "title": "Cabin Region",
+            "type": "string"
+          },
+          "cabin_title": {
+            "title": "Cabin Title",
+            "type": "string"
+          },
+          "cancelled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancelled At"
+          },
+          "check_in": {
+            "format": "date",
+            "title": "Check In",
+            "type": "string"
+          },
+          "check_out": {
+            "format": "date",
+            "title": "Check Out",
+            "type": "string"
+          },
+          "children": {
+            "title": "Children",
+            "type": "integer"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          },
+          "extras_breakfast": {
+            "title": "Extras Breakfast",
+            "type": "boolean"
+          },
+          "extras_cents": {
+            "title": "Extras Cents",
+            "type": "integer"
+          },
+          "extras_firewood": {
+            "title": "Extras Firewood",
+            "type": "integer"
+          },
+          "extras_sauna": {
+            "title": "Extras Sauna",
+            "type": "boolean"
+          },
+          "guest_email": {
+            "title": "Guest Email",
+            "type": "string"
+          },
+          "guest_name": {
+            "title": "Guest Name",
+            "type": "string"
+          },
+          "guest_phone": {
+            "title": "Guest Phone",
+            "type": "string"
+          },
+          "hold_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Expires At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "infants": {
+            "title": "Infants",
+            "type": "integer"
+          },
+          "length_discount_cents": {
+            "title": "Length Discount Cents",
+            "type": "integer"
+          },
+          "locked_base_price_cents": {
+            "title": "Locked Base Price Cents",
+            "type": "integer"
+          },
+          "locked_cleaning_fee_cents": {
+            "title": "Locked Cleaning Fee Cents",
+            "type": "integer"
+          },
+          "nights_sum_cents": {
+            "title": "Nights Sum Cents",
+            "type": "integer"
+          },
+          "num_nights": {
+            "title": "Num Nights",
+            "type": "integer"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentRecordOut"
+            },
+            "title": "Payments",
+            "type": "array"
+          },
+          "pets": {
+            "title": "Pets",
+            "type": "integer"
+          },
+          "promo_code": {
+            "title": "Promo Code",
+            "type": "string"
+          },
+          "promo_discount_cents": {
+            "title": "Promo Discount Cents",
+            "type": "integer"
+          },
+          "refund_cents": {
+            "title": "Refund Cents",
+            "type": "integer"
+          },
+          "server_now": {
+            "format": "date-time",
+            "title": "Server Now",
+            "type": "string"
+          },
+          "service_fee_cents": {
+            "title": "Service Fee Cents",
+            "type": "integer"
+          },
+          "special_requests": {
+            "title": "Special Requests",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_cents": {
+            "title": "Total Cents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "cabin_id",
+          "cabin_title",
+          "cabin_region",
+          "cabin_instant_book",
+          "status",
+          "check_in",
+          "check_out",
+          "num_nights",
+          "adults",
+          "children",
+          "infants",
+          "pets",
+          "extras_sauna",
+          "extras_firewood",
+          "extras_breakfast",
+          "promo_code",
+          "locked_base_price_cents",
+          "locked_cleaning_fee_cents",
+          "nights_sum_cents",
+          "length_discount_cents",
+          "promo_discount_cents",
+          "extras_cents",
+          "service_fee_cents",
+          "total_cents",
+          "guest_name",
+          "guest_email",
+          "guest_phone",
+          "special_requests",
+          "hold_expires_at",
+          "confirmed_at",
+          "cancelled_at",
+          "refund_cents",
+          "payments",
+          "server_now"
+        ],
+        "title": "BookingOut",
+        "type": "object"
+      },
+      "CabinCardOut": {
+        "properties": {
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Amenities",
+            "type": "array"
+          },
+          "base_price_cents": {
+            "title": "Base Price Cents",
+            "type": "integer"
+          },
+          "cabin_type": {
+            "title": "Cabin Type",
+            "type": "string"
+          },
+          "cleaning_fee_cents": {
+            "title": "Cleaning Fee Cents",
+            "type": "integer"
+          },
+          "cover_photo_url": {
+            "title": "Cover Photo Url",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "instant_book": {
+            "title": "Instant Book",
+            "type": "boolean"
+          },
+          "max_guests": {
+            "title": "Max Guests",
+            "type": "integer"
+          },
+          "min_nights": {
+            "title": "Min Nights",
+            "type": "integer"
+          },
+          "municipality": {
+            "title": "Municipality",
+            "type": "string"
+          },
+          "pets_allowed": {
+            "title": "Pets Allowed",
+            "type": "boolean"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "review_count": {
+            "title": "Review Count",
+            "type": "integer"
+          },
+          "stay_total_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stay Total Cents"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "region",
+          "municipality",
+          "cabin_type",
+          "amenities",
+          "max_guests",
+          "min_nights",
+          "base_price_cents",
+          "cleaning_fee_cents",
+          "instant_book",
+          "pets_allowed",
+          "cover_photo_url",
+          "rating",
+          "review_count",
+          "stay_total_cents"
+        ],
+        "title": "CabinCardOut",
+        "type": "object"
+      },
+      "CabinDetailOut": {
+        "properties": {
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Amenities",
+            "type": "array"
+          },
+          "base_price_cents": {
+            "title": "Base Price Cents",
+            "type": "integer"
+          },
+          "cabin_type": {
+            "title": "Cabin Type",
+            "type": "string"
+          },
+          "cleaning_fee_cents": {
+            "title": "Cleaning Fee Cents",
+            "type": "integer"
+          },
+          "description_html": {
+            "title": "Description Html",
+            "type": "string"
+          },
+          "host_id": {
+            "title": "Host Id",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "instant_book": {
+            "title": "Instant Book",
+            "type": "boolean"
+          },
+          "max_guests": {
+            "title": "Max Guests",
+            "type": "integer"
+          },
+          "min_nights": {
+            "title": "Min Nights",
+            "type": "integer"
+          },
+          "municipality": {
+            "title": "Municipality",
+            "type": "string"
+          },
+          "pets_allowed": {
+            "title": "Pets Allowed",
+            "type": "boolean"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/CabinPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "review_count": {
+            "title": "Review Count",
+            "type": "integer"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/CabinReviewOut"
+            },
+            "title": "Reviews",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unavailable_dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Unavailable Dates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "host_id",
+          "title",
+          "description_html",
+          "region",
+          "municipality",
+          "cabin_type",
+          "amenities",
+          "max_guests",
+          "min_nights",
+          "base_price_cents",
+          "cleaning_fee_cents",
+          "instant_book",
+          "pets_allowed",
+          "photos",
+          "rating",
+          "review_count",
+          "unavailable_dates",
+          "reviews"
+        ],
+        "title": "CabinDetailOut",
+        "type": "object"
+      },
+      "CabinPhotoOut": {
+        "properties": {
+          "alt_text": {
+            "title": "Alt Text",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image_url": {
+            "title": "Image Url",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "image_url",
+          "alt_text",
+          "position"
+        ],
+        "title": "CabinPhotoOut",
+        "type": "object"
+      },
+      "CabinReviewOut": {
+        "properties": {
+          "author_name": {
+            "title": "Author Name",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "rating": {
+            "title": "Rating",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "author_name",
+          "rating",
+          "body",
+          "created_at"
+        ],
+        "title": "CabinReviewOut",
+        "type": "object"
+      },
+      "CabinSearchOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CabinCardOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total_count",
+          "next_offset"
+        ],
+        "title": "CabinSearchOut",
+        "type": "object"
+      },
+      "CancelBookingIn": {
+        "properties": {
+          "confirmation_text": {
+            "title": "Confirmation Text",
+            "type": "string"
+          },
+          "expected_refund_cents": {
+            "title": "Expected Refund Cents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirmation_text",
+          "expected_refund_cents"
+        ],
+        "title": "CancelBookingIn",
+        "type": "object"
+      },
+      "CancelPreviewOut": {
+        "properties": {
+          "accommodation_and_extras_refund_cents": {
+            "title": "Accommodation And Extras Refund Cents",
+            "type": "integer"
+          },
+          "booking_id": {
+            "title": "Booking Id",
+            "type": "integer"
+          },
+          "cleaning_fee_refund_cents": {
+            "title": "Cleaning Fee Refund Cents",
+            "type": "integer"
+          },
+          "server_now": {
+            "format": "date-time",
+            "title": "Server Now",
+            "type": "string"
+          },
+          "service_fee_refund_cents": {
+            "title": "Service Fee Refund Cents",
+            "type": "integer"
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "string"
+          },
+          "total_refund_cents": {
+            "title": "Total Refund Cents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "booking_id",
+          "tier",
+          "accommodation_and_extras_refund_cents",
+          "cleaning_fee_refund_cents",
+          "service_fee_refund_cents",
+          "total_refund_cents",
+          "server_now"
+        ],
+        "title": "CancelPreviewOut",
+        "type": "object"
+      },
+      "CapturedEmailOut": {
+        "properties": {
+          "action_url": {
+            "title": "Action Url",
+            "type": "string"
+          },
+          "body_text": {
+            "title": "Body Text",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "to_email": {
+            "title": "To Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "to_email",
+          "subject",
+          "body_text",
+          "action_url",
+          "created_at"
+        ],
+        "title": "CapturedEmailOut",
+        "type": "object"
+      },
+      "CreateHoldIn": {
+        "properties": {
+          "adults": {
+            "default": 1,
+            "title": "Adults",
+            "type": "integer"
+          },
+          "cabin_id": {
+            "title": "Cabin Id",
+            "type": "integer"
+          },
+          "check_in": {
+            "format": "date",
+            "title": "Check In",
+            "type": "string"
+          },
+          "check_out": {
+            "format": "date",
+            "title": "Check Out",
+            "type": "string"
+          },
+          "children": {
+            "default": 0,
+            "title": "Children",
+            "type": "integer"
+          },
+          "extras_breakfast": {
+            "default": false,
+            "title": "Extras Breakfast",
+            "type": "boolean"
+          },
+          "extras_firewood": {
+            "default": 0,
+            "title": "Extras Firewood",
+            "type": "integer"
+          },
+          "extras_sauna": {
+            "default": false,
+            "title": "Extras Sauna",
+            "type": "boolean"
+          },
+          "guest_email": {
+            "default": "",
+            "title": "Guest Email",
+            "type": "string"
+          },
+          "guest_name": {
+            "default": "",
+            "title": "Guest Name",
+            "type": "string"
+          },
+          "guest_phone": {
+            "default": "",
+            "title": "Guest Phone",
+            "type": "string"
+          },
+          "infants": {
+            "default": 0,
+            "title": "Infants",
+            "type": "integer"
+          },
+          "pets": {
+            "default": 0,
+            "title": "Pets",
+            "type": "integer"
+          },
+          "promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Code"
+          },
+          "special_requests": {
+            "default": "",
+            "title": "Special Requests",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cabin_id",
+          "check_in",
+          "check_out"
+        ],
+        "title": "CreateHoldIn",
+        "type": "object"
+      },
+      "CsrfOut": {
+        "properties": {
+          "csrf_token": {
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "testkit_enabled": {
+            "title": "Testkit Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "csrf_token",
+          "testkit_enabled"
+        ],
+        "title": "CsrfOut",
+        "type": "object"
+      },
+      "FavouriteOut": {
+        "properties": {
+          "cabin_id": {
+            "title": "Cabin Id",
+            "type": "integer"
+          },
+          "is_favourite": {
+            "title": "Is Favourite",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cabin_id",
+          "is_favourite"
+        ],
+        "title": "FavouriteOut",
+        "type": "object"
+      },
       "HealthResponse": {
         "properties": {
           "db_engine": {
@@ -23,6 +787,668 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "LoginIn": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginIn",
+        "type": "object"
+      },
+      "MessageOut": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "MessageOut",
+        "type": "object"
+      },
+      "PasswordResetConfirmIn": {
+        "properties": {
+          "new_password": {
+            "title": "New Password",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "new_password"
+        ],
+        "title": "PasswordResetConfirmIn",
+        "type": "object"
+      },
+      "PasswordResetRequestIn": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "PasswordResetRequestIn",
+        "type": "object"
+      },
+      "PayBookingIn": {
+        "properties": {
+          "payment_token": {
+            "title": "Payment Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payment_token"
+        ],
+        "title": "PayBookingIn",
+        "type": "object"
+      },
+      "PaymentRecordOut": {
+        "properties": {
+          "amount_cents": {
+            "title": "Amount Cents",
+            "type": "integer"
+          },
+          "card_last4": {
+            "title": "Card Last4",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "failure_code": {
+            "title": "Failure Code",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "amount_cents",
+          "card_last4",
+          "failure_code",
+          "created_at"
+        ],
+        "title": "PaymentRecordOut",
+        "type": "object"
+      },
+      "QuoteIn": {
+        "properties": {
+          "adults": {
+            "default": 1,
+            "title": "Adults",
+            "type": "integer"
+          },
+          "cabin_id": {
+            "title": "Cabin Id",
+            "type": "integer"
+          },
+          "check_in": {
+            "format": "date",
+            "title": "Check In",
+            "type": "string"
+          },
+          "check_out": {
+            "format": "date",
+            "title": "Check Out",
+            "type": "string"
+          },
+          "children": {
+            "default": 0,
+            "title": "Children",
+            "type": "integer"
+          },
+          "extras_breakfast": {
+            "default": false,
+            "title": "Extras Breakfast",
+            "type": "boolean"
+          },
+          "extras_firewood": {
+            "default": 0,
+            "title": "Extras Firewood",
+            "type": "integer"
+          },
+          "extras_sauna": {
+            "default": false,
+            "title": "Extras Sauna",
+            "type": "boolean"
+          },
+          "infants": {
+            "default": 0,
+            "title": "Infants",
+            "type": "integer"
+          },
+          "pets": {
+            "default": 0,
+            "title": "Pets",
+            "type": "integer"
+          },
+          "promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Code"
+          }
+        },
+        "required": [
+          "cabin_id",
+          "check_in",
+          "check_out"
+        ],
+        "title": "QuoteIn",
+        "type": "object"
+      },
+      "QuoteOut": {
+        "properties": {
+          "applied_promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Promo Code"
+          },
+          "cleaning_fee_cents": {
+            "title": "Cleaning Fee Cents",
+            "type": "integer"
+          },
+          "extras_cents": {
+            "title": "Extras Cents",
+            "type": "integer"
+          },
+          "length_discount_cents": {
+            "title": "Length Discount Cents",
+            "type": "integer"
+          },
+          "nights_sum_cents": {
+            "title": "Nights Sum Cents",
+            "type": "integer"
+          },
+          "num_nights": {
+            "title": "Num Nights",
+            "type": "integer"
+          },
+          "promo_discount_cents": {
+            "title": "Promo Discount Cents",
+            "type": "integer"
+          },
+          "server_now": {
+            "format": "date-time",
+            "title": "Server Now",
+            "type": "string"
+          },
+          "service_fee_cents": {
+            "title": "Service Fee Cents",
+            "type": "integer"
+          },
+          "total_cents": {
+            "title": "Total Cents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "num_nights",
+          "nights_sum_cents",
+          "length_discount_cents",
+          "applied_promo_code",
+          "promo_discount_cents",
+          "extras_cents",
+          "cleaning_fee_cents",
+          "service_fee_cents",
+          "total_cents",
+          "server_now"
+        ],
+        "title": "QuoteOut",
+        "type": "object"
+      },
+      "RegisterIn": {
+        "properties": {
+          "date_of_birth": {
+            "format": "date",
+            "title": "Date Of Birth",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "full_name",
+          "date_of_birth"
+        ],
+        "title": "RegisterIn",
+        "type": "object"
+      },
+      "ResetOut": {
+        "properties": {
+          "bookings": {
+            "title": "Bookings",
+            "type": "integer"
+          },
+          "cabins": {
+            "title": "Cabins",
+            "type": "integer"
+          },
+          "reviews": {
+            "title": "Reviews",
+            "type": "integer"
+          },
+          "users": {
+            "title": "Users",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "users",
+          "cabins",
+          "bookings",
+          "reviews"
+        ],
+        "title": "ResetOut",
+        "type": "object"
+      },
+      "SearchFilterQuery": {
+        "properties": {
+          "amenities": {
+            "default": "",
+            "title": "Amenities",
+            "type": "string"
+          },
+          "cabin_type": {
+            "default": "",
+            "title": "Cabin Type",
+            "type": "string"
+          },
+          "check_in": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check In"
+          },
+          "check_out": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Out"
+          },
+          "guests": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guests"
+          },
+          "instant_book": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instant Book"
+          },
+          "limit": {
+            "default": 12,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "max_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Price"
+          },
+          "min_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "pets_allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pets Allowed"
+          },
+          "q": {
+            "default": "",
+            "title": "Q",
+            "type": "string"
+          },
+          "region": {
+            "default": "",
+            "title": "Region",
+            "type": "string"
+          },
+          "sort": {
+            "default": "recommended",
+            "title": "Sort",
+            "type": "string"
+          }
+        },
+        "title": "SearchFilterQuery",
+        "type": "object"
+      },
+      "TokenizeCardIn": {
+        "properties": {
+          "card_number": {
+            "title": "Card Number",
+            "type": "string"
+          },
+          "cvc": {
+            "title": "Cvc",
+            "type": "string"
+          },
+          "expiry": {
+            "title": "Expiry",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_number",
+          "expiry",
+          "cvc"
+        ],
+        "title": "TokenizeCardIn",
+        "type": "object"
+      },
+      "TokenizeCardOut": {
+        "properties": {
+          "card_last4": {
+            "title": "Card Last4",
+            "type": "string"
+          },
+          "requires_3ds": {
+            "title": "Requires 3Ds",
+            "type": "boolean"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "card_last4",
+          "requires_3ds"
+        ],
+        "title": "TokenizeCardOut",
+        "type": "object"
+      },
+      "UpdateHoldIn": {
+        "properties": {
+          "clear_promo": {
+            "default": false,
+            "title": "Clear Promo",
+            "type": "boolean"
+          },
+          "extras_breakfast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extras Breakfast"
+          },
+          "extras_firewood": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extras Firewood"
+          },
+          "extras_sauna": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extras Sauna"
+          },
+          "guest_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest Email"
+          },
+          "guest_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest Name"
+          },
+          "guest_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest Phone"
+          },
+          "promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Code"
+          },
+          "special_requests": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Special Requests"
+          }
+        },
+        "title": "UpdateHoldIn",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_admin": {
+            "title": "Is Admin",
+            "type": "boolean"
+          },
+          "is_host": {
+            "title": "Is Host",
+            "type": "boolean"
+          },
+          "is_verified": {
+            "title": "Is Verified",
+            "type": "boolean"
+          },
+          "preferred_locale": {
+            "title": "Preferred Locale",
+            "type": "string"
+          },
+          "preferred_theme": {
+            "title": "Preferred Theme",
+            "type": "string"
+          },
+          "testkit_enabled": {
+            "title": "Testkit Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "is_verified",
+          "is_host",
+          "is_admin",
+          "preferred_locale",
+          "preferred_theme",
+          "testkit_enabled"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      },
+      "Verify3DSIn": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "payment_id": {
+            "title": "Payment Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "payment_id",
+          "code"
+        ],
+        "title": "Verify3DSIn",
+        "type": "object"
+      },
+      "VerifyEmailIn": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "VerifyEmailIn",
+        "type": "object"
       }
     }
   },
@@ -33,6 +1459,1018 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/auth/csrf": {
+      "get": {
+        "description": "Ensure CSRF cookie is set for same-origin SPA mutations.",
+        "operationId": "apps_accounts_api_get_csrf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Get Csrf",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/favourites": {
+      "get": {
+        "description": "BR-ACC-04: Unverified and verified users can list their saved favourites.",
+        "operationId": "apps_accounts_api_list_favourites",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Favourites",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/favourites/{cabin_id}": {
+      "delete": {
+        "operationId": "apps_accounts_api_remove_favourite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cabin_id",
+            "required": true,
+            "schema": {
+              "title": "Cabin Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavouriteOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Remove Favourite",
+        "tags": [
+          "auth"
+        ]
+      },
+      "post": {
+        "operationId": "apps_accounts_api_add_favourite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cabin_id",
+            "required": true,
+            "schema": {
+              "title": "Cabin Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavouriteOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Add Favourite",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "apps_accounts_api_login_view",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Login View",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "apps_accounts_api_logout_view",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Logout View",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "apps_accounts_api_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Me",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/password-reset/confirm": {
+      "post": {
+        "operationId": "apps_accounts_api_password_reset_confirm",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Password Reset Confirm",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/password-reset/request": {
+      "post": {
+        "description": "BR-ACC-06: Always returns the exact same message whether or not the email exists.",
+        "operationId": "apps_accounts_api_password_reset_request",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequestIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Password Reset Request",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "apps_accounts_api_register",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "summary": "Register",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/verify-email": {
+      "post": {
+        "operationId": "apps_accounts_api_verify_email",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Verify Email",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/bookings": {
+      "get": {
+        "operationId": "apps_bookings_api_list_my_bookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BookingOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List My Bookings",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/holds": {
+      "post": {
+        "operationId": "apps_bookings_api_create_booking_hold",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHoldIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOut"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "summary": "Create Booking Hold",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/quote": {
+      "post": {
+        "description": "Return a live price breakdown without creating a hold.",
+        "operationId": "apps_bookings_api_quote_booking",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Quote Booking",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}": {
+      "get": {
+        "operationId": "apps_bookings_api_get_booking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Get Booking",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/3ds": {
+      "post": {
+        "operationId": "apps_bookings_api_verify_booking_3ds",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Verify3DSIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Payment Required"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Verify Booking 3Ds",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/cancel": {
+      "post": {
+        "description": "F5 / BR-CAN-05: Guest cancels by typing CANCEL; refuses if refund tier changed.",
+        "operationId": "apps_bookings_api_cancel_booking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelBookingIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Cancel Booking",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/cancel-preview": {
+      "get": {
+        "description": "BR-CAN-05: Return exact refund preview before guest confirms cancellation.",
+        "operationId": "apps_bookings_api_cancel_preview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelPreviewOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Cancel Preview",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/hold": {
+      "patch": {
+        "description": "BR-PRC-07 & BR-BKG-09: Update extras, promo, and guest details during an active HOLD.",
+        "operationId": "apps_bookings_api_patch_booking_hold",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateHoldIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Patch Booking Hold",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/pay": {
+      "post": {
+        "operationId": "apps_bookings_api_pay_booking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayBookingIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Payment Required"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Pay Booking",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/bookings/{booking_id}/receipt": {
+      "get": {
+        "description": "Printable HTML receipt opened in a new tab (Section 6 UI variety checklist).",
+        "operationId": "apps_bookings_api_booking_receipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "booking_id",
+            "required": true,
+            "schema": {
+              "title": "Booking Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Booking Receipt",
+        "tags": [
+          "bookings"
+        ]
+      }
+    },
+    "/api/cabins": {
+      "get": {
+        "description": "BR-SRC-01..05: Search published cabins with availability and deterministic sorting.",
+        "operationId": "apps_cabins_api_list_cabins",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "check_in",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Check In"
+            }
+          },
+          {
+            "in": "query",
+            "name": "check_out",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Check Out"
+            }
+          },
+          {
+            "in": "query",
+            "name": "guests",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Guests"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_price",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Price"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Price"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cabin_type",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Cabin Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "amenities",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Amenities",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "instant_book",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Instant Book"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pets_allowed",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pets Allowed"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "recommended",
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CabinSearchOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Cabins",
+        "tags": [
+          "cabins"
+        ]
+      }
+    },
+    "/api/cabins/suggestions": {
+      "get": {
+        "description": "Return destination suggestions for the async combobox.",
+        "operationId": "apps_cabins_api_suggestions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Suggestions",
+        "tags": [
+          "cabins"
+        ]
+      }
+    },
+    "/api/cabins/{cabin_id}": {
+      "get": {
+        "description": "Return full detail for a published cabin including unavailable nights and reviews.",
+        "operationId": "apps_cabins_api_get_cabin",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cabin_id",
+            "required": true,
+            "schema": {
+              "title": "Cabin Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CabinDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Get Cabin",
+        "tags": [
+          "cabins"
+        ]
+      }
+    },
     "/api/health": {
       "get": {
         "description": "Return service health, version, and active database engine.",
@@ -53,6 +2491,149 @@
         "summary": "Health",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/payments/tokenize": {
+      "post": {
+        "description": "BR-PAY-01: Called by the payment iframe; returns an opaque token without storing PAN.",
+        "operationId": "apps_payments_api_tokenize_card",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenizeCardIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenizeCardOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Tokenize Card",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/testkit/mailbox": {
+      "get": {
+        "operationId": "apps_testkit_api_read_mailbox",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "To",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CapturedEmailOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Read Mailbox",
+        "tags": [
+          "testkit"
+        ]
+      }
+    },
+    "/api/testkit/reset": {
+      "post": {
+        "operationId": "apps_testkit_api_reset_dataset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Reset Dataset",
+        "tags": [
+          "testkit"
+        ]
+      }
+    },
+    "/api/testkit/scenarios/{name}": {
+      "post": {
+        "operationId": "apps_testkit_api_run_scenario",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payload",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Payload"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Run Scenario",
+        "tags": [
+          "testkit"
         ]
       }
     }

@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+/* Modern Web Guidance: prevent page scroll chaining under native modal <dialog> */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(28 25 23 / 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

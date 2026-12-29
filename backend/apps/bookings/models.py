@@ -97,6 +97,12 @@ class Booking(models.Model):
     cancelled_by = models.CharField(max_length=16, blank=True)
     refund_cents = models.PositiveIntegerField(default=0)
 
+    # BR-BKG-09: Guest details entered during checkout persist across reloads within the hold.
+    guest_name = models.CharField(max_length=120, blank=True)
+    guest_email = models.EmailField(blank=True)
+    guest_phone = models.CharField(max_length=40, blank=True)
+    special_requests = models.TextField(blank=True)
+
     class Meta:
         indexes = [
             models.Index(fields=["cabin", "status"]),
