@@ -57,3 +57,13 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 python_files = ["test_*.py"]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+
+[tool.mutmut]
+paths_to_mutate = [
+    "apps/bookings/services/pricing.py",
+    "apps/bookings/services/refunds.py",
+]
+pytest_add_cli_args_test_selection = [
+    "tests/test_pricing.py",
+    "tests/test_refunds.py",
+]

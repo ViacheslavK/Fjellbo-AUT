@@ -62,3 +62,39 @@ jobs:
 
       - name: Build production frontend bundle
         run: just build-frontend
+
+  domain-quality:
+    name: domain-quality (coverage & mutation)
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite:///backend/db.sqlite3
+      TESTKIT_ENABLED: "false"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --python 3.13
+
+      - name: Enforce >= 95% branch coverage on pricing and refunds
+        working-directory: backend
+        run: >
+          uv run pytest tests/test_pricing.py tests/test_refunds.py
+          --cov=apps.bookings.services.pricing
+          --cov=apps.bookings.services.refunds
+          --cov-branch
+          --cov-report=term-missing
+          --cov-fail-under=95
+
+      - name: Enforce >= 80% mutation score on pricing and refunds
+        working-directory: backend
+        run: uv run --with mutmut==3.10.0 python ../scripts/check_mutation.py
